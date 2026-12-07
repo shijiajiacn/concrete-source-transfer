@@ -1,0 +1,98 @@
+status: author_approved_reference_assumptions
+author_approved: true
+unit: kgCO2e/kg
+boundary: constituent production to factory gate; no transport to concrete plant,
+  batching, use phase, or end of life
+interpretation: common reference inventory for comparative screening; mixed source
+  regions, not plant-specific carbon accounting
+base:
+  cement:
+    value: 0.735
+    original_value: 735
+    original_unit: kgCO2e/t
+    source: GB/T 51366-2019 Table D.0.1, ordinary Portland cement market average
+    url: https://www.vensi.cn/static/upload/file/20240724/1721806977101890.pdf
+    evidence: original standard scan; mirrored host, source document retained for
+      inspection
+  fine_agg:
+    value: 0.00251
+    original_value: 2.51
+    original_unit: kgCO2e/t
+    source: GB/T 51366-2019 Table D.0.1, sand
+    url: https://www.vensi.cn/static/upload/file/20240724/1721806977101890.pdf
+  coarse_agg:
+    value: 0.00218
+    original_value: 2.18
+    original_unit: kgCO2e/t
+    source: GB/T 51366-2019 Table D.0.1, crushed stone
+    url: https://www.vensi.cn/static/upload/file/20240724/1721806977101890.pdf
+  water:
+    value: 0.000168
+    original_value: 0.168
+    original_unit: kgCO2e/t
+    source: GB/T 51366-2019 Table D.0.1, tap water
+    url: https://www.vensi.cn/static/upload/file/20240724/1721806977101890.pdf
+  slag:
+    value: 0.155
+    original_value: 155
+    original_unit: kgCO2e/t
+    source: MPA Cement Fact Sheet 18 Revision 4, 10 April 2025, Table 2
+    allocation: includes economic allocation
+    url: https://cement.mineralproducts.org/MPACement/media/Cement/Publications/Fact-Sheets/FS_18_Embodied_CO2e.pdf
+  fly_ash:
+    value: 0.022
+    original_value: 22
+    original_unit: kgCO2e/t
+    source: MPA Cement Fact Sheet 18 Revision 4, Table 2
+    allocation: fresh fly ash with economic allocation
+    url: https://cement.mineralproducts.org/MPACement/media/Cement/Publications/Fact-Sheets/FS_18_Embodied_CO2e.pdf
+  silica_fume:
+    value: 0.00392
+    source: Integrated mechanical, environmental, and cost assessment of recycled
+      polypropylene–silica fume concrete under moderate thermal exposure, Table 5
+    doi: 10.1016/j.cscee.2026.101353
+    url: https://www.sciencedirect.com/science/article/pii/S2666016426000320
+    evidence: publisher-indexed table; original underlying factor reference not independently
+      audited
+    sensitivity_caution: allocation-dependent byproduct factor; do not infer local
+      EPD validity
+  sp:
+    value: 1.84
+    source: same Table 5 as silica_fume; published screening coefficient
+    doi: 10.1016/j.cscee.2026.101353
+    url: https://www.sciencedirect.com/science/article/pii/S2666016426000320
+    evidence: publisher-indexed table; liquid product and solids basis may differ
+      by product
+  other_scm:
+    value: null
+    reason: material identity and compatible EPD not specified; nonzero quantities
+      prohibit complete inventory calculation
+  accelerator:
+    value: null
+    reason: product identity and compatible EPD not specified; nonzero quantities
+      prohibit complete inventory calculation
+alternative_scenarios:
+  uk_binder_economic_allocation:
+    overrides:
+      cement: 0.84
+      slag: 0.155
+      fly_ash: 0.022
+    source: MPA Fact Sheet 18 Revision 4 Tables 1 and 2
+  additions_without_economic_allocation:
+    overrides:
+      slag: 0.075
+      fly_ash: 0.001
+    source: MPA Fact Sheet 18 Revision 4 Table 2 notes 6 and 7
+    caution: distinct allocation scenario; not a random factor perturbation
+sensitivity:
+  per_factor_relative_range:
+  - -0.3
+  - 0.3
+  allocation_scenarios_mandatory: true
+  do_not_select_factors_using_strength_test_outcomes: true
+reported_boxcrete_gwp_check:
+  status: pending_original_GWP_unit_and_boundary_verification
+  instruction: do not fit emission factors to held-out strength outcomes or silently
+    rescale to match GWP
+approved_at_utc: '2026-11-04T11:01:41.349500+00:00'
+approval_evidence: 确认，按你觉得最优的来，不要老是问我

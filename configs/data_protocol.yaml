@@ -1,0 +1,17 @@
+schema_version: 1
+mass_unit: kg/m3
+strength_unit: MPa
+mass_range_kg_m3: [2000, 2700]
+water_binder_range: [0.2, 0.9]
+source_min_raw_mixes: 8
+trial_budgets: [0, 1, 3, 5, 10]
+seeds: [20261104, 20261105, 20261106, 20261107, 20261108]
+primary_dataset_ids: [D1, D2, D3]
+primary_specimen_policy: retain published strength scale and explicit specimen/scale provenance; no automatic cube conversion
+additional_inputs: [accelerator]
+mass_match_tolerance_kg_m3: 0.05
+cross_dataset_duplicate_policy: compare complete reported material vectors; block linked sources together before splitting
+D5_units: assumed_kg_m3_and_MPa_not_independently_confirmed
+D4_missing_sp_and_silica_fume: preserve_unknown
+D6_synthetic_policy: retain separately; never use as observed strength validation
+missing_feature_policy: never fill unknown component quantity with structural zero; imputation if any fitted on training folds only

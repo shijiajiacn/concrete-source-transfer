@@ -1,0 +1,21 @@
+phase: P3
+models: [xgb, xgb_mono, lgbm, cat, gp, deep_ens]
+seeds: [20261104, 20261105, 20261106, 20261107, 20261108]
+optuna_trials: 20
+optuna_sampler: RandomSampler
+inner_source_folds: 3
+objective: source_balanced_MSE
+outer_schemes: [random_rows, mix_grouped, loso]
+diagnostic_test_fraction: 0.20
+diagnostic_calibration_fraction: 0.20
+alpha: 0.05
+workers: 2
+gpu_device: cuda:0
+cpu_threads_per_worker: 2
+minimum_scale_mpa: 1.0
+feature_policy: explicit_whitelist_no_identifiers_no_QC_flags
+quantile_policy: LightGBM_0.05_and_0.95_using_inner_mean_MSE_selected_parameters
+resume_policy: immutable_per_trial_and_per_model_artifacts_checked_against_run_fingerprint
+failure_policy: record_failed_trials_and_jobs_no_CPU_fallback_no_source_exclusion
+main_predictor: per_outer_plan_lowest_inner_source_balanced_MSE
+post_test_model_selection: prohibited

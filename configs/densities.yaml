@@ -1,0 +1,20 @@
+status: author_approved_reference_assumptions
+unit: kg/m3
+measured_for_these_datasets: false
+values:
+  cement: 3150
+  slag: 2900
+  fly_ash: 2300
+  silica_fume: 2200
+  other_scm: null
+  water: 1000
+  sp: 1100
+  coarse_agg: 2650
+  fine_agg: 2650
+  accelerator: null
+nominal_air_volume_fraction: 0.02
+policy: paste_vol and total volume are nominal descriptors, not measured volume; do
+  not exclude observations or claim code compliance using these assumptions
+author_approved: true
+approved_at_utc: '2026-11-04T11:01:41.349500+00:00'
+approval_evidence: 确认，按你觉得最优的来，不要老是问我
